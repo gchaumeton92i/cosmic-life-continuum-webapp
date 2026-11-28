@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: clc-progress-sync
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   sync-and-deploy:
@@ -127,6 +127,8 @@ jobs:
             echo "Aucune modification de progression."
           else
             git commit -m "chore: sync public CLC progress"
+            git fetch origin main
+            git rebase origin/main
             git push
           fi
 
