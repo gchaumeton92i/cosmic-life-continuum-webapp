@@ -26,7 +26,7 @@
     .progress-heading h2 { margin: 0; font-size: 1.15rem; }
     .progress-value { color: #9dc5ff; font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .progress-track { height: 12px; overflow: hidden; border-radius: 999px; background: #263a57; }
-    .progress-fill { width: 41.75%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #397bd6, #76b7ff); }
+    .progress-fill { width: 0%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #397bd6, #76b7ff); }
     .progress-meta { margin: .65rem 0 0; color: #92a4bd; font-size: .8rem; }
   </style>
 </head>
@@ -36,13 +36,14 @@
     <p>Une vision prospective de Cosmic Life Continuum : préserver et transmettre les traces d’une vie pour contribuer, à terme, à l’exploration du cosmos.</p>
     <section class="progress" aria-labelledby="progress-title">
       <div class="progress-heading">
-        <h2 id="progress-title">Avancement du projet CLC Memory / Builder</h2>
-        <span class="progress-value">41,75&nbsp;%</span>
+        <h2 id="progress-title">Avancement du projet CLC Memory</h2>
+        <span class="progress-value" id="progress-value">—</span>
       </div>
-      <div class="progress-track" role="progressbar" aria-label="Avancement global du projet CLC Memory / Builder" aria-valuemin="0" aria-valuemax="100" aria-valuenow="41.75">
-        <div class="progress-fill"></div>
+      <div class="progress-track" role="progressbar" aria-label="Avancement du projet CLC Memory" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-fill" id="progress-fill"></div>
       </div>
-      <p class="progress-meta">Avancement global pondéré selon la feuille de route et les livrables vérifiables — mise à jour le 28 novembre 2026.</p>
+      <p class="progress-meta" id="progress-meta">Calcul automatique depuis la feuille de route du dépôt privé Memory.</p>
+      <p class="progress-meta" id="builder-meta">État technique du Builder : synchronisation en attente.</p>
     </section>
     <figure>
       <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAIBAQIBAQICAgICAgICAwUDAwMD
@@ -14970,5 +14971,32 @@ PY6h1zJbuTgE9flwfUV5mJwVOspWV49n0+f9fI9XDV6lPljJ6911P//Z"
     </figure>
     <p class="note">Référence visuelle du projet CLC — vision à long terme, non présentée comme une capacité scientifique actuellement démontrée.</p>
   </main>
+  <script>
+    (async () => {
+      const value = document.getElementById('progress-value');
+      const fill = document.getElementById('progress-fill');
+      const track = document.querySelector('[role="progressbar"]');
+      const meta = document.getElementById('progress-meta');
+      const builderMeta = document.getElementById('builder-meta');
+      try {
+        const response = await fetch('./progress.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error('progress.json indisponible');
+        const data = await response.json();
+        const percentage = Number(data.memory?.percentage);
+        if (!Number.isFinite(percentage) || percentage < 0 || percentage > 100) throw new Error('Pourcentage invalide');
+        value.textContent = percentage.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '\u00a0%';
+        fill.style.width = percentage + '%';
+        track.setAttribute('aria-valuenow', String(percentage));
+        const updated = new Date(data.generated_at);
+        meta.textContent = 'Avancement pondéré selon les lots et preuves vérifiables de PROJECT_PROGRESS.md — actualisé le ' + updated.toLocaleString('fr-FR');
+        if (data.builder?.commit_date) {
+          const builderDate = new Date(data.builder.commit_date);
+          builderMeta.textContent = 'Builder — dernière activité technique sur main : ' + builderDate.toLocaleString('fr-FR') + ' (suivi séparé, hors calcul du CLC).';
+        }
+      } catch (error) {
+        meta.textContent = 'Indicateur temporairement indisponible ; la valeur sera rétablie à la prochaine synchronisation.';
+      }
+    })();
+  </script>
 </body>
 </html>
