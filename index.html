@@ -21,12 +21,29 @@
     img { display: block; width: 100%; height: auto; border-radius: 10px; }
     figcaption { padding: .8rem .4rem .25rem; color: #aebed5; font-size: .9rem; }
     .note { margin-top: 1.25rem; font-size: .85rem; color: #92a4bd; }
+    .progress { margin: 1.5rem auto; max-width: 760px; padding: 1.25rem; border: 1px solid #405578; border-radius: 16px; background: #0c1728; text-align: left; }
+    .progress-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: .65rem; }
+    .progress-heading h2 { margin: 0; font-size: 1.15rem; }
+    .progress-value { color: #9dc5ff; font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .progress-track { height: 12px; overflow: hidden; border-radius: 999px; background: #263a57; }
+    .progress-fill { width: 41.75%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #397bd6, #76b7ff); }
+    .progress-meta { margin: .65rem 0 0; color: #92a4bd; font-size: .8rem; }
   </style>
 </head>
 <body>
   <main>
     <h1>Continuité de la conscience et exploration spatiale</h1>
     <p>Une vision prospective de Cosmic Life Continuum : préserver et transmettre les traces d’une vie pour contribuer, à terme, à l’exploration du cosmos.</p>
+    <section class="progress" aria-labelledby="progress-title">
+      <div class="progress-heading">
+        <h2 id="progress-title">Avancement du projet CLC Memory / Builder</h2>
+        <span class="progress-value">41,75&nbsp;%</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Avancement global du projet CLC Memory / Builder" aria-valuemin="0" aria-valuemax="100" aria-valuenow="41.75">
+        <div class="progress-fill"></div>
+      </div>
+      <p class="progress-meta">Avancement global pondéré selon la feuille de route et les livrables vérifiables — mise à jour le 28 novembre 2026.</p>
+    </section>
     <figure>
       <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAIBAQIBAQICAgICAgICAwUDAwMD
 AwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/
