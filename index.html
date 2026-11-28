@@ -13,7 +13,7 @@
     <header class="site-header">
       <a class="brand" href="index.html" aria-label="Cosmic Life Continuum, accueil">
         <span class="brand-mark">CLC</span>
-        <span class="brand-name">Cosmic Life Continuum<small>Human Continuity Initiative</small></span>
+        <span class="brand-name">Cosmic Life Continuum<small>Exploration de la vie, continuité et découverte du cosmos.</small></span>
       </a>
       <nav class="site-nav" aria-label="Navigation principale">
         <a aria-current="page" href="index.html">Accueil</a>
@@ -34,7 +34,7 @@
             <a class="button button-primary" href="vision.html">Découvrir la vision <span aria-hidden="true">→</span></a>
             <a class="button button-secondary" href="fonctionnement.html">Comment ça fonctionne</a>
           </div>
-          <p class="small-note">Les textes fondateurs emploient encore le nom de travail PROJECT LEGACY. CLC en poursuit la réflexion.</p>
+          
         </div>
         <figure class="hero-figure">
           <img src="assets/vision.jpg" alt="Illustration conceptuelle en sept étapes, de la vie et de la mémoire à une exploration au-delà de la Terre.">
@@ -45,7 +45,18 @@
         </figure>
       </section>
 
-      <section class="section shell progress-section" aria-labelledby="progress-title"><div class="progress-card"><div class="progress-heading"><div><p class="eyebrow">Tableau de bord public</p><h2 id="progress-title">Avancement du projet CLC Memory</h2></div><strong class="progress-value" id="progress-value">—</strong></div><div class="progress-track" role="progressbar" aria-label="Avancement du projet CLC Memory" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar"><span class="progress-fill" id="progress-fill"></span></div><p class="progress-meta" id="progress-meta">Chargement de la feuille de route publique…</p><p class="progress-meta" id="builder-meta">Activité technique du Builder : chargement…</p></div></section>
+      <section class="section shell progress-section" aria-label="Tableau de bord de progression">
+        <div class="progress-card">
+          <div class="progress-heading"><div><p class="eyebrow">Indicateur technique</p><h2>Avancement du socle Memory / Builder</h2></div><strong class="progress-value" id="progress-value">—</strong></div>
+          <div class="progress-track" role="progressbar" aria-label="Avancement du socle Memory et Builder" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar"><span class="progress-fill" id="progress-fill"></span></div>
+          <p class="progress-meta" id="progress-meta">Chargement de la feuille de route du socle…</p>
+          <p class="progress-meta" id="builder-meta">Activité technique du Builder : chargement…</p>
+        </div>
+        <div class="progress-card" style="margin-top:18px">
+          <div class="progress-heading"><div><p class="eyebrow">Indicateur global</p><h2>Avancement global CLC</h2></div><strong class="progress-value" id="global-progress-value">Non calculé</strong></div>
+          <p class="progress-meta" id="global-progress-meta">Le périmètre, les pondérations et les critères de la feuille de route globale sont en cours de cadrage. « Non calculé » ne signifie pas 0 %.</p>
+        </div>
+      </section>
       <section class="section shell">
         <div class="section-heading">
           <p class="eyebrow">Le projet en bref</p>
@@ -105,16 +116,19 @@
     </footer>
   <script>
 (() => {
- const value=document.getElementById('progress-value'), fill=document.getElementById('progress-fill'), bar=document.getElementById('progress-bar'), meta=document.getElementById('progress-meta'), builder=document.getElementById('builder-meta');
- if(!value||!fill||!bar||!meta||!builder)return;
+ const value=document.getElementById('progress-value'), fill=document.getElementById('progress-fill'), bar=document.getElementById('progress-bar'), meta=document.getElementById('progress-meta'), builder=document.getElementById('builder-meta'), globalValue=document.getElementById('global-progress-value'), globalMeta=document.getElementById('global-progress-meta');
+ if(!value||!fill||!bar||!meta||!builder||!globalValue||!globalMeta)return;
  fetch('./progress.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();}).then(data=>{
-  const pct=Number(data?.memory?.percentage);if(!Number.isFinite(pct)||pct<0||pct>100)throw Error('Invalid progress');
+  const pct=Number(data?.memory?.percentage);if(!Number.isFinite(pct)||pct<0||pct>100)throw Error('Invalid core progress');
   value.textContent=pct.toLocaleString('fr-FR',{maximumFractionDigits:2})+' %';fill.style.width=pct+'%';bar.setAttribute('aria-valuenow',String(pct));
   const generated=data.generated_at?new Date(data.generated_at):null;
-  meta.textContent='Calculé depuis la feuille de route Memory'+(generated&&!Number.isNaN(generated.valueOf())?' · Mise à jour : '+generated.toLocaleString('fr-FR'):'');
+  meta.textContent='Calculé depuis la feuille de route du socle Memory / Builder'+(generated&&!Number.isNaN(generated.valueOf())?' · Mise à jour : '+generated.toLocaleString('fr-FR'):'');
   const sha=data?.builder?.commit,date=data?.builder?.commit_date?new Date(data.builder.commit_date):null;
-  builder.textContent='Builder · dernière activité technique : '+(sha?sha.slice(0,7):'non renseignée')+(date&&!Number.isNaN(date.valueOf())?' · '+date.toLocaleString('fr-FR'):'');
- }).catch(()=>{value.textContent='Indisponible';meta.textContent='Le tableau de bord sera actualisé dès que les données publiques seront disponibles.';builder.textContent='Activité technique du Builder indisponible.';});
+  builder.textContent='Builder · dernière révision : '+(sha?sha.slice(0,7):'non renseignée')+(date&&!Number.isNaN(date.valueOf())?' · '+date.toLocaleString('fr-FR'):'');
+  const global=data?.global;
+  if(global?.status==='calculated'&&Number.isFinite(Number(global.percentage))){const gp=Number(global.percentage);globalValue.textContent=gp.toLocaleString('fr-FR',{maximumFractionDigits:2})+' %';globalMeta.textContent='Avancement global calculé selon '+(global.roadmap||'la feuille de route CLC')+'.';}
+  else {globalValue.textContent='Non calculé';globalMeta.textContent=global?.message||'La feuille de route globale et ses critères doivent être définis avant de calculer un pourcentage. Ce statut ne signifie pas 0 %.';}
+ }).catch(()=>{value.textContent='Indisponible';meta.textContent='Les données publiques du socle ne sont pas disponibles.';builder.textContent='Activité technique du Builder indisponible.';globalValue.textContent='Indisponible';globalMeta.textContent='Les données publiques globales ne sont pas disponibles.';});
 })();
 </script></body>
 </html>
