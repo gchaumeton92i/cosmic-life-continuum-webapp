@@ -1166,3 +1166,35 @@ code{color:#d8f6ff;background:#153b5c}
 .inline-illustration{margin:0 0 20px}.inline-illustration img{width:100%;border-radius:10px;border:1px solid #244b73}
 .illustration-panel img{max-height:none;object-fit:contain;background:#081a37}
 @media(max-width:620px){.workflow-step{grid-template-columns:1fr;padding:22px}.workflow-step .step-number{width:44px;height:44px}.wide-illustration{padding:6px}.hero-figure figcaption{flex-direction:column}}
+
+
+/* Mobile navigation and accessible focus states */
+@media (max-width: 760px) {
+  .site-header {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 16px;
+  }
+  .site-nav {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding: 2px 0 6px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+  .site-nav a { flex: 0 0 auto; white-space: nowrap; }
+}
+.site-nav a:focus-visible,
+.button:focus-visible,
+.text-link:focus-visible,
+.footer-layout a:focus-visible {
+  outline: 3px solid #8cecff;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .button:hover { transform: none; }
+  .progress-fill { transition: none; }
+}
