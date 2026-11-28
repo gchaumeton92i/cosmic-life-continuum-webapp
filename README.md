@@ -17,6 +17,6 @@ Site statique multipage de présentation du projet CLC, publié avec GitHub Page
 - Builder (privé) fournit les outils techniques de validation et de construction.
 - Webapp (ce dépôt public) ne contient que les contenus approuvés pour publication et un fichier progress.json expurgé.
 
-Le site n'expose pas les données internes. Son indicateur public est calculé depuis la feuille de route Memory ; l'activité technique du Builder est affichée séparément.
+Le site n'expose pas les données internes. Il présente deux indicateurs séparés : le score technique du socle Memory / Builder, calculé depuis la feuille de route Memory, et l'avancement global CLC, actuellement non calculé en attente de validation de son périmètre et de ses critères. Le dernier commit Builder est affiché comme métadonnée technique.
 
 Consulter deploy.md pour la procédure de livraison et de synchronisation.
