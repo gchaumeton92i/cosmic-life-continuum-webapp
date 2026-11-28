@@ -3,6 +3,8 @@ name: Deploy CLC website
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'progress.json'
   workflow_dispatch:
 
 permissions:
