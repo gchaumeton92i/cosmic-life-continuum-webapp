@@ -119,3 +119,23 @@ Aucun dépôt de configuration séparé n'est nécessaire à ce stade. Le workfl
 - externaliser les paramètres communs si plusieurs applications CLC doivent partager la même configuration.
 
 Toute automatisation entre dépôts devra préserver le principe de publication sélective : aucun contenu privé ne doit être publié automatiquement sans contrôle.
+
+
+## Synchronisation automatique de l'avancement
+
+- Le pourcentage public est calculé exclusivement depuis `cosmic-life-continuum-memory/10_BUILD/PROJECT_PROGRESS.md`.
+- La formule officielle est la somme des points acquis par lot (poids × réalisation / 100). Le workflow vérifie les poids, les calculs par lot et refuse de publier un score incohérent.
+- Le Builder est suivi séparément par sa branche principale, son dernier commit et sa date ; il ne contribue pas au pourcentage CLC.
+- Les dépôts privés Memory et Builder notifient la webapp à chaque push. Un contrôle périodique toutes les 15 minutes sert de filet de sécurité.
+- Le workflow public ne publie que `progress.json` et les fichiers du site. Les copies temporaires des dépôts privés sont supprimées avant la création de l'artefact Pages.
+
+### Secret requis
+
+Créer un **fine-grained personal access token** GitHub nommé `CLC_SYNC_TOKEN`, limité aux trois dépôts suivants :
+- `cosmic-life-continuum-memory` : Contents **Read-only** ;
+- `cosmic-life-continuum-builder` : Contents **Read-only** ;
+- `cosmic-life-continuum-webapp` : Contents **Read and write**.
+
+Ajouter le secret `CLC_SYNC_TOKEN` dans **Settings → Secrets and variables → Actions** de chacun des trois dépôts (Memory, Builder et webapp). Le token n'est jamais stocké dans les fichiers du dépôt.
+
+Sans ce secret, les workflows privés ne peuvent pas notifier la webapp et le workflow public ne peut pas lire les dépôts privés. La synchronisation automatique ne sera pleinement active qu'après cette configuration.
