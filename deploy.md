@@ -48,7 +48,7 @@ Workflow : .github/workflows/pages.yml.
 
 Déclencheurs : push sur main et lancement manuel depuis Actions (workflow_dispatch).
 
-Le job de build vérifie la présence de toutes les pages et ressources obligatoires, puis téléverse le dépôt comme artefact Pages. Le job deploy publie cet artefact sur GitHub Pages.
+Le job de build vérifie la présence de toutes les pages et ressources obligatoires, puis téléverse le dépôt comme artefact Pages. Le job deploy publie cet artefact sur GitHub Pages. Les commits qui ne modifient que `progress.json` sont volontairement exclus du déclencheur `pages.yml` : leur publication est assurée directement par le workflow `sync-progress.yml`, qui recalcule les métadonnées privées puis déploie le site.
 
 Configuration initiale : Settings → Pages → Build and deployment → GitHub Actions.
 
