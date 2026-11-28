@@ -24,4 +24,4 @@ Les illustrations vectorielles originales sont dans `assets/` : cosmos, workflow
 
 Les étapes d'export automatisé, de transfert/récupération Artifacts et d'intégration opérationnelle d'agents restent à construire. Le site distingue explicitement les capacités actuelles des perspectives de recherche. Il ne prétend pas que la conscience numérique ou le transfert de conscience sont démontrés.
 
-Consulter `deploy.md` pour la procédure de livraison et de synchronisation.
+Le script `scripts/validate_site.py` contrôle les pages, les liens locaux, les images et les SVG avant publication. Consulter `deploy.md` pour la procédure de livraison et de synchronisation.
