@@ -65,11 +65,12 @@ Workflows concernés :
 1. récupère les dépôts privés avec le token configuré ;
 2. lit la feuille de route 10_BUILD/PROJECT_PROGRESS.md dans Memory ;
 3. vérifie les neuf lots, la somme des poids et le calcul des points ;
-4. génère un progress.json limité au pourcentage, aux références de commit et aux dates ;
-5. supprime les copies temporaires des dépôts privés ;
-6. publie la mise à jour sur GitHub Pages.
+4. lit l'état de la feuille de route globale CLC ;
+5. génère un progress.json avec deux indicateurs distincts : score du socle Memory / Builder, et statut global CLC (actuellement non calculé), ainsi que les seules références de commit et dates nécessaires ;
+6. supprime les copies temporaires des dépôts privés ;
+7. publie la mise à jour sur GitHub Pages.
 
-Le score CLC provient exclusivement de Memory. Builder est affiché séparément comme activité technique et ne contribue pas au pourcentage.
+Le score du socle Memory / Builder provient de la feuille de route technique de Memory. Le Builder est également référencé par son dernier commit. L'avancement global CLC est un indicateur séparé, actuellement non calculé tant que ses axes, pondérations et critères n'ont pas été validés. Le statut « non calculé » ne signifie pas 0 %.
 
 Le workflow de synchronisation peut aussi être lancé manuellement depuis l'onglet Actions du dépôt Webapp.
 
