@@ -60,7 +60,7 @@ Les permissions du workflow sont limitées à `contents: read`, `pages: write` e
 À vérifier dans les paramètres du dépôt :
 
 1. Ouvrir **Settings → Pages**.
-2. Dans **Build and deployment**, sélectionner **GitHub Actions** comme source.
+2. Dans **Build and deployment**, sélectionner **GitHub Actions** comme source. Cette configuration a été confirmée par le propriétaire le 28 novembre 2026.
 3. Vérifier que les GitHub Actions sont autorisées pour le dépôt.
 4. Attendre la réussite du workflow puis ouvrir l'URL publique : https://gchaumeton92i.github.io/cosmic-life-continuum-webapp/.
 
