@@ -122,13 +122,15 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp progress.json "$RUNNER_TEMP/progress.json"
+          git fetch origin main
+          git reset --hard origin/main
+          cp "$RUNNER_TEMP/progress.json" progress.json
           git add progress.json
           if git diff --cached --quiet; then
             echo "Aucune modification de progression."
           else
             git commit -m "chore: sync public CLC progress"
-            git fetch origin main
-            git rebase origin/main
             git push
           fi
 
