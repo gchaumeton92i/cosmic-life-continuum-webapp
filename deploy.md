@@ -126,7 +126,7 @@ Toute automatisation entre dépôts devra préserver le principe de publication 
 - Le pourcentage public est calculé exclusivement depuis `cosmic-life-continuum-memory/10_BUILD/PROJECT_PROGRESS.md`.
 - La formule officielle est la somme des points acquis par lot (poids × réalisation / 100). Le workflow vérifie les poids, les calculs par lot et refuse de publier un score incohérent.
 - Le Builder est suivi séparément par sa branche principale, son dernier commit et sa date ; il ne contribue pas au pourcentage CLC.
-- Les dépôts privés Memory et Builder notifient la webapp à chaque push. Un contrôle périodique toutes les 15 minutes sert de filet de sécurité.
+- Les dépôts privés Memory et Builder notifient la webapp à chaque push. Le workflow public peut également être lancé manuellement depuis l'onglet Actions.
 - Le workflow public ne publie que `progress.json` et les fichiers du site. Les copies temporaires des dépôts privés sont supprimées avant la création de l'artefact Pages.
 
 ### Secret requis
