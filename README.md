@@ -1,22 +1,27 @@
-# Cosmic Life Continuum — Webapp publique
+# Cosmic Life Continuum — site public
 
-Site statique multipage de présentation du projet CLC, publié avec GitHub Pages.
+Site multipage de présentation de CLC, destiné aux personnes qui découvrent le projet et à celles qui souhaitent comprendre ses services, ses valeurs et ses perspectives.
 
-## Pages
+## Parcours du site
 
-- index.html — accueil et tableau de bord d'avancement.
-- vision.html — vision et questions de continuité.
-- memoire.html — principes de mémoire documentée.
-- fonctionnement.html — séparation Memory / Builder / Webapp.
-- ethique.html — principes éthiques.
-- assets/ — feuille de style et illustration publique.
+- **Accueil** : pourquoi CLC existe, ce qu'il apporte et où en est le projet.
+- **Vision** : continuité, transmission, exploration et limites scientifiques.
+- **Mémoire** : comment conserver une expérience ou une connaissance avec ses sources et son contexte.
+- **Parcours** : cas pratique de bout en bout — enregistrement, livrable, agent, espace Artifacts, exploration et forks.
+- **Le projet** : rôles des espaces Memory, Builder, Artifacts et Webapp, expliqués sans prérequis technique.
+- **Valeurs** : respect de la vie, consentement, non-domination, non-interférence et possibilité de renoncer.
 
-## Architecture
+## Illustrations
 
-- Memory (privé) conserve les données, sources, documents et référentiels internes.
-- Builder (privé) fournit les outils techniques de validation et de construction.
-- Webapp (ce dépôt public) ne contient que les contenus approuvés pour publication et un fichier progress.json expurgé.
+Les illustrations vectorielles originales sont dans `assets/` : cosmos, workflow, forks et rencontre. Elles sont locales au site et ne chargent aucune ressource externe.
 
-Le site n'expose pas les données internes. Il présente deux indicateurs séparés : le score technique du socle Memory / Builder, calculé depuis la feuille de route Memory, et l'avancement global CLC, actuellement non calculé en attente de validation de son périmètre et de ses critères. Le dernier commit Builder est affiché comme métadonnée technique.
+## Séparation des espaces
 
-Consulter deploy.md pour la procédure de livraison et de synchronisation.
+- Memory (privé) conserve les données, sources et documents internes.
+- Builder (privé) prépare et vérifie les livrables.
+- Artifacts (privé) est destiné à conserver les livrables produits.
+- Webapp (public) présente uniquement les contenus approuvés et les métadonnées publiques de progression.
+
+Les étapes d'export automatisé, de transfert/récupération Artifacts et d'intégration opérationnelle d'agents restent à construire. Le site distingue explicitement les capacités actuelles des perspectives de recherche. Il ne prétend pas que la conscience numérique ou le transfert de conscience sont démontrés.
+
+Consulter `deploy.md` pour la procédure de livraison et de synchronisation.
