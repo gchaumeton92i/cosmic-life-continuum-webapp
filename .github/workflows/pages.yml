@@ -24,12 +24,9 @@ jobs:
         uses: actions/checkout@v4
       - name: Validate static site
         run: |
-          for file in index.html vision.html memoire.html parcours.html fonctionnement.html ethique.html assets/site.css assets/hero-cosmos.svg assets/workflow.svg assets/branching.svg assets/encounter.svg progress.json; do
-            test -s "$file" || { echo "Missing required public file: $file"; exit 1; }
-          done
-          for file in index.html vision.html memoire.html parcours.html fonctionnement.html ethique.html; do
-            grep -qi '<html' "$file" || { echo "Missing HTML document: $file"; exit 1; }
-          done
+          test -s assets/site.css
+          test -s progress.json
+          python3 scripts/validate_site.py
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
