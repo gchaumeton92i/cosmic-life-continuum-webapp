@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-28T22:06:47.322749+00:00",
+  "generated_at": "2026-11-28T22:12:55.351108+00:00",
   "memory": {
     "repository": "cosmic-life-continuum-memory",
     "branch": "main",
-    "commit": "6b1dedc3109114c694a64a00060717133c2e964b",
-    "commit_date": "2026-11-28T23:05:43+01:00",
+    "commit": "46bdf4412cb98fcd4236bff98f7a2c6b3a2cfd51",
+    "commit_date": "2026-11-28T23:12:21+01:00",
     "percentage": 41.75,
     "roadmap": "10_BUILD/PROJECT_PROGRESS.md",
     "lots_count": 9
@@ -13,7 +13,13 @@
   "builder": {
     "repository": "cosmic-life-continuum-builder",
     "branch": "main",
-    "commit": "80e8086a5360c02872b091ea8ea996ce9e10d46e",
-    "commit_date": "2026-11-28T23:06:25+01:00"
+    "commit": "5ea93c6d62b2d5227d80827a084d5a6d13fb4175",
+    "commit_date": "2026-11-28T23:09:10+01:00"
+  },
+  "global": {
+    "status": "not_calculated",
+    "percentage": null,
+    "roadmap": "10_BUILD/CLC_GLOBAL_ROADMAP.md",
+    "message": "Non calculé : la feuille de route globale CLC, ses pondérations et ses critères doivent être définis et validés. Ce statut ne signifie pas 0 %."
   }
 }
