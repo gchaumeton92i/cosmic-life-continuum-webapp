@@ -22,6 +22,6 @@ Les illustrations vectorielles originales sont dans `assets/` : cosmos, workflow
 - Artifacts (privé) est destiné à conserver les livrables produits.
 - Webapp (public) présente uniquement les contenus approuvés et les métadonnées publiques de progression.
 
-Les étapes d'export automatisé, de transfert/récupération Artifacts et d'intégration opérationnelle d'agents restent à construire. Le site distingue explicitement les capacités actuelles des perspectives de recherche. Il ne prétend pas que la conscience numérique ou le transfert de conscience sont démontrés.
+L'export réel Memory → snapshot → BagIt est validé en CI. Le workflow de publication privée vers Artifacts est codé, mais sa première exécution n'a pas pu accéder au dépôt de destination ; aucune release n'a encore été créée. La récupération et l'intégration opérationnelle d'agents restent à valider. Le site distingue explicitement les capacités actuelles des perspectives de recherche. Il ne prétend pas que la conscience numérique ou le transfert de conscience sont démontrés.
 
 Le script `scripts/validate_site.py` contrôle les pages, les liens locaux, les images et les SVG avant publication. Consulter `deploy.md` pour la procédure de livraison et de synchronisation.

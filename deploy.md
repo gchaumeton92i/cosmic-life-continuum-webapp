@@ -49,7 +49,7 @@ La synchronisation publie uniquement des métadonnées de progression approuvée
 
 ## 5. Secret GitHub requis
 
-Le secret `CLC_SYNC_TOKEN` est configuré dans les trois dépôts. Ne jamais publier ni transmettre sa valeur. Le jeton est utilisé par les workflows de synchronisation selon les permissions configurées dans GitHub.
+Le secret `CLC_SYNC_TOKEN` est configuré dans Memory, Builder et Webapp. Ne jamais publier ni transmettre sa valeur. Pour la synchronisation publique, le jeton doit lire Memory et Builder ; pour la publication de livrables, le même jeton utilisé par le workflow Builder doit aussi disposer d'un accès au dépôt privé `cosmic-life-continuum-artifacts` avec `Contents: Read and write`. La première tentative de publication Artifacts a échoué en HTTP 404 : le périmètre du PAT doit être complété avant une nouvelle validation. Si le PAT est régénéré, mettre à jour le secret dans les trois dépôts.
 
 ## 6. Contrôles et retour arrière
 
