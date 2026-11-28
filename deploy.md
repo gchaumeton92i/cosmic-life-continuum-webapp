@@ -1,5 +1,11 @@
 # CLC Webapp — procédure de livraison
 
+## Accès au site
+
+**URL publique du site :** https://gchaumeton92i.github.io/cosmic-life-continuum-webapp/
+
+Conserver cette adresse comme point d'accès direct au site CLC. Si le site ne répond pas encore, vérifier l'activation de GitHub Pages et le dernier déploiement dans **Actions** (voir section 4).
+
 ## 1. Objet et périmètre
 
 Ce dépôt contient uniquement la version publique du site de présentation de **Cosmic Life Continuum (CLC)**.
@@ -8,7 +14,7 @@ Ce dépôt contient uniquement la version publique du site de présentation de *
 - Dépôt de travail et de référence : `gchaumeton92i/cosmic-life-continuum-memory` (privé).
 - Page publiée : `index.html`.
 - Hébergement cible : GitHub Pages.
-- URL publique attendue : <https://gchaumeton92i.github.io/cosmic-life-continuum-webapp/>.
+- URL publique : https://gchaumeton92i.github.io/cosmic-life-continuum-webapp/.
 
 Le dépôt privé reste la source de référence. Ne jamais copier dans ce dépôt public des notes internes, données personnelles, secrets, tickets privés ou documents de travail non destinés à la publication.
 
@@ -56,7 +62,7 @@ Les permissions du workflow sont limitées à `contents: read`, `pages: write` e
 1. Ouvrir **Settings → Pages**.
 2. Dans **Build and deployment**, sélectionner **GitHub Actions** comme source.
 3. Vérifier que les GitHub Actions sont autorisées pour le dépôt.
-4. Attendre la réussite du workflow puis ouvrir l'URL publique indiquée plus haut.
+4. Attendre la réussite du workflow puis ouvrir l'URL publique : https://gchaumeton92i.github.io/cosmic-life-continuum-webapp/.
 
 Si GitHub Pages n'est pas encore activé ou si le premier déploiement échoue pour une raison de configuration, corriger ce paramètre puis relancer le workflow depuis **Actions**.
 
