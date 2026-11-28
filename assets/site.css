@@ -1306,3 +1306,54 @@ code{color:#d8f6ff;background:#153b5c}
 .memory-hero-inner{width:100%;padding:42px 20px;background:none}
 .project-steps{grid-template-columns:1fr}
 }
+
+
+/* Homepage hero: full-width artwork first, introductory text below */
+.memory-hero{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  min-height:0;
+  overflow:hidden;
+  background:#061329;
+}
+.memory-hero-image{
+  position:relative;
+  inset:auto;
+  display:block;
+  flex:0 0 auto;
+  width:100%;
+  height:auto;
+  max-height:none;
+  aspect-ratio:auto;
+  object-fit:contain;
+  object-position:center;
+}
+.memory-hero:after{display:none}
+.memory-hero-inner{
+  order:2;
+  width:100%;
+  max-width:none;
+  padding:clamp(28px,4vw,54px) clamp(22px,5vw,76px);
+  background:linear-gradient(180deg,#0a1e3c 0%,#07162f 100%);
+}
+.memory-hero h1{font-size:clamp(2.8rem,5vw,4.4rem)}
+.memory-hero h2{max-width:900px}
+.memory-hero-inner>p:not(.memory-kicker){max-width:850px}
+.hero-caption{
+  position:static;
+  order:3;
+  padding:0 clamp(22px,5vw,76px) 20px;
+  background:#07162f;
+  color:#9fc8e3;
+  text-shadow:none;
+  text-align:left;
+}
+@media(max-width:700px){
+  .memory-hero{min-height:0}
+  .memory-hero-image{width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain}
+  .memory-hero-inner{width:100%;padding:28px 20px 24px}
+  .memory-hero h1{font-size:2.8rem}
+  .memory-hero h2{font-size:1.8rem}
+  .hero-caption{padding:0 20px 18px}
+}
