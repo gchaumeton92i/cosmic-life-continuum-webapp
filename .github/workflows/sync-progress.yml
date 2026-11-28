@@ -4,8 +4,6 @@ on:
   repository_dispatch:
     types: [clc_progress_sync]
   workflow_dispatch:
-  schedule:
-    - cron: "*/15 * * * *"
 
 permissions:
   contents: write
