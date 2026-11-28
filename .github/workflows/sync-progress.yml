@@ -1,0 +1,133 @@
+name: Sync CLC progress from private repositories
+
+on:
+  repository_dispatch:
+    types: [clc_progress_sync]
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: clc-progress-sync
+  cancel-in-progress: true
+
+jobs:
+  sync-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout public webapp
+        uses: actions/checkout@v4
+
+      - name: Check private repository token
+        env:
+          CLC_SYNC_TOKEN: ${{ secrets.CLC_SYNC_TOKEN }}
+        run: |
+          if [ -z "$CLC_SYNC_TOKEN" ]; then
+            echo "::error::Le secret CLC_SYNC_TOKEN doit être configuré dans le dépôt public."
+            exit 1
+          fi
+
+      - name: Checkout private Memory source
+        uses: actions/checkout@v4
+        with:
+          repository: gchaumeton92i/cosmic-life-continuum-memory
+          ref: main
+          token: ${{ secrets.CLC_SYNC_TOKEN }}
+          path: sources/memory
+
+      - name: Checkout private Builder metadata source
+        uses: actions/checkout@v4
+        with:
+          repository: gchaumeton92i/cosmic-life-continuum-builder
+          ref: main
+          token: ${{ secrets.CLC_SYNC_TOKEN }}
+          path: sources/builder
+
+      - name: Calculate public progress data
+        run: |
+          python3 - <<'PY'
+          import datetime, json, pathlib, re, subprocess
+          from decimal import Decimal
+
+          roadmap = pathlib.Path("sources/memory/10_BUILD/PROJECT_PROGRESS.md")
+          if not roadmap.is_file():
+              raise SystemExit("Feuille de route Memory introuvable")
+          content = roadmap.read_text(encoding="utf-8")
+          rows = []
+          for line in content.splitlines():
+              if not line.startswith("|"):
+                  continue
+              cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+              if len(cells) < 6 or not re.fullmatch(r"[A-I]", cells[0]):
+                  continue
+              def number(value):
+                  return Decimal(value.replace("%", "").replace(",", ".").strip())
+              weight, completion, points = number(cells[2]), number(cells[3]), number(cells[4])
+              calculated = weight * completion / Decimal(100)
+              if abs(calculated - points) > Decimal("0.011"):
+                  raise SystemExit(f"Incohérence de calcul dans le lot {cells[0]}")
+              rows.append((cells[0], weight, completion, points))
+          if not rows or sum((row[1] for row in rows), Decimal(0)) != Decimal(100):
+              raise SystemExit("Pondération des lots absente ou différente de 100")
+          percentage = sum((row[3] for row in rows), Decimal(0))
+          if percentage < 0 or percentage > 100:
+              raise SystemExit("Score global hors limites")
+          def git_value(repo, args):
+              return subprocess.check_output(["git", "-C", repo, *args], text=True).strip()
+          memory_sha = git_value("sources/memory", ["rev-parse", "HEAD"])
+          memory_date = git_value("sources/memory", ["show", "-s", "--format=%cI", "HEAD"])
+          builder_sha = git_value("sources/builder", ["rev-parse", "HEAD"])
+          builder_date = git_value("sources/builder", ["show", "-s", "--format=%cI", "HEAD"])
+          generated = datetime.datetime.now(datetime.timezone.utc).isoformat()
+          data = {
+            "schema_version": 1,
+            "generated_at": generated,
+            "memory": {
+              "repository": "cosmic-life-continuum-memory",
+              "branch": "main",
+              "commit": memory_sha,
+              "commit_date": memory_date,
+              "percentage": float(percentage),
+              "roadmap": "10_BUILD/PROJECT_PROGRESS.md",
+              "lots_count": len(rows)
+            },
+            "builder": {
+              "repository": "cosmic-life-continuum-builder",
+              "branch": "main",
+              "commit": builder_sha,
+              "commit_date": builder_date
+            }
+          }
+          pathlib.Path("progress.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(f"Memory progress: {percentage}% ({memory_sha[:7]})")
+          print(f"Builder technical revision: {builder_sha[:7]}")
+          PY
+
+      - name: Remove private checkout data
+        run: rm -rf sources
+
+      - name: Commit refreshed public progress
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add progress.json
+          if git diff --cached --quiet; then
+            echo "Aucune modification de progression."
+          else
+            git commit -m "chore: sync public CLC progress"
+            git push
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
