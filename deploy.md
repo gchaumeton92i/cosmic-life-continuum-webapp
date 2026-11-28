@@ -2,140 +2,99 @@
 
 ## Accès au site
 
-**URL publique du site :** https://gchaumeton92i.github.io/cosmic-life-continuum-webapp/
+URL publique : https://gchaumeton92i.github.io/cosmic-life-continuum-webapp/
 
-Conserver cette adresse comme point d'accès direct au site CLC. Si le site ne répond pas encore, vérifier l'activation de GitHub Pages et le dernier déploiement dans **Actions** (voir section 4).
+## 1. Périmètre et architecture
 
-## 1. Objet et périmètre
+Ce dépôt public contient le site statique multipage et les seules données explicitement approuvées pour publication.
 
-Ce dépôt contient uniquement la version publique du site de présentation de **Cosmic Life Continuum (CLC)**.
+| Dépôt | Visibilité | Responsabilité |
+|---|---|---|
+| cosmic-life-continuum-memory | Privé | Données, sources, documents de référence et suivi interne |
+| cosmic-life-continuum-builder | Privé | Outils techniques, validation et construction |
+| cosmic-life-continuum-webapp | Public | Présentation CLC et indicateur public d'avancement |
 
-- Dépôt de publication : `gchaumeton92i/cosmic-life-continuum-webapp` (public).
-- Dépôt de travail et de référence : `gchaumeton92i/cosmic-life-continuum-memory` (privé).
-- Page publiée : `index.html`.
-- Hébergement cible : GitHub Pages.
-- URL publique : https://gchaumeton92i.github.io/cosmic-life-continuum-webapp/.
+Aucun corpus, document personnel, ticket interne, secret ou fichier de travail privé ne doit être copié dans ce dépôt public.
 
-Le dépôt privé reste la source de référence. Ne jamais copier dans ce dépôt public des notes internes, données personnelles, secrets, tickets privés ou documents de travail non destinés à la publication.
+## 2. Pages et ressources publiées
 
-## 2. Outils et technologies utilisés
+- index.html : accueil et tableau de bord d'avancement.
+- vision.html : vision du projet et limites scientifiques.
+- memoire.html : principes de mémoire documentée.
+- fonctionnement.html : architecture Memory / Builder / Webapp.
+- ethique.html : principes éthiques.
+- assets/site.css et assets/vision.jpg : ressources visuelles publiques.
+- progress.json : métadonnées publiques minimales du suivi.
+
+Les liens internes sont relatifs pour fonctionner sous le chemin GitHub Pages du projet.
+
+## 3. Outils utilisés
 
 | Outil | Rôle |
 |---|---|
-| Git / GitHub | Versionnement, historique et livraison des fichiers |
-| GitHub Actions | Exécution automatisée du pipeline à chaque push sur `main` |
-| GitHub Pages | Hébergement statique du site |
-| GitHub-hosted runner `ubuntu-latest` | Environnement d'exécution du pipeline |
-| `actions/checkout@v4` | Récupération du dépôt |
-| `actions/upload-pages-artifact@v3` | Préparation de l'artefact du site |
-| `actions/deploy-pages@v4` | Publication sur GitHub Pages |
+| Git / GitHub | Versionnement et historique |
+| GitHub Actions | Validation, synchronisation et livraison |
+| GitHub Pages | Hébergement statique |
+| actions/checkout@v4 | Récupération du dépôt |
+| actions/upload-pages-artifact@v3 | Préparation de l'artefact Pages |
+| actions/deploy-pages@v4 | Publication |
+| GitHub REST API | Notification inter-dépôts et récupération contrôlée des métadonnées |
 
-Aucun framework, compilation applicative, serveur, base de données ou secret applicatif n'est requis actuellement. La page est livrée comme site statique ; les médias déjà intégrés dans le HTML restent embarqués dans le fichier.
+Aucun framework, serveur applicatif, base de données ou ressource tierce n'est nécessaire au site.
 
-## 3. Pipeline de livraison
+## 4. Déploiement du site
 
-Le workflow est défini dans :
+Workflow : .github/workflows/pages.yml.
 
-`.github/workflows/pages.yml`
+Déclencheurs : push sur main et lancement manuel depuis Actions (workflow_dispatch).
 
-Il est déclenché :
-- automatiquement après chaque `push` sur la branche `main` ;
-- manuellement depuis l'onglet **Actions** avec **Run workflow** (`workflow_dispatch`).
+Le job de build vérifie la présence de toutes les pages et ressources obligatoires, puis téléverse le dépôt comme artefact Pages. Le job deploy publie cet artefact sur GitHub Pages.
 
-Le pipeline comporte deux jobs :
+Configuration initiale : Settings → Pages → Build and deployment → GitHub Actions.
 
-1. **build**
-   - récupère le dépôt ;
-   - vérifie que `index.html` existe et n'est pas vide ;
-   - vérifie la présence d'une balise HTML ;
-   - téléverse le contenu du dépôt comme artefact GitHub Pages.
-2. **deploy**
-   - attend la réussite du job `build` ;
-   - publie l'artefact sur GitHub Pages.
+Après chaque push, vérifier la réussite du workflow Deploy CLC website et ouvrir le site public, notamment sur mobile.
 
-Les permissions du workflow sont limitées à `contents: read`, `pages: write` et `id-token: write`. La concurrence est gérée dans le groupe `github-pages` afin d'éviter plusieurs déploiements simultanés.
+## 5. Synchronisation de l'avancement
 
-## 4. Configuration initiale GitHub Pages
+Workflows concernés :
+- Memory et Builder : .github/workflows/notify-public-progress.yml ;
+- Webapp : .github/workflows/sync-progress.yml.
 
-À vérifier dans les paramètres du dépôt :
+À chaque push sur Memory ou Builder, le dépôt privé envoie un événement repository_dispatch (clc_progress_sync) à Webapp. Le workflow public :
 
-1. Ouvrir **Settings → Pages**.
-2. Dans **Build and deployment**, sélectionner **GitHub Actions** comme source. Cette configuration a été confirmée par le propriétaire le 28 novembre 2026.
-3. Vérifier que les GitHub Actions sont autorisées pour le dépôt.
-4. Attendre la réussite du workflow puis ouvrir l'URL publique : https://gchaumeton92i.github.io/cosmic-life-continuum-webapp/.
+1. récupère les dépôts privés avec le token configuré ;
+2. lit la feuille de route 10_BUILD/PROJECT_PROGRESS.md dans Memory ;
+3. vérifie les neuf lots, la somme des poids et le calcul des points ;
+4. génère un progress.json limité au pourcentage, aux références de commit et aux dates ;
+5. supprime les copies temporaires des dépôts privés ;
+6. publie la mise à jour sur GitHub Pages.
 
-Si GitHub Pages n'est pas encore activé ou si le premier déploiement échoue pour une raison de configuration, corriger ce paramètre puis relancer le workflow depuis **Actions**.
+Le score CLC provient exclusivement de Memory. Builder est affiché séparément comme activité technique et ne contribue pas au pourcentage.
 
-## 5. Procédure de livraison d'une mise à jour
+Le workflow de synchronisation peut aussi être lancé manuellement depuis l'onglet Actions du dépôt Webapp.
 
-### A. Préparer le contenu
+## 6. Secret GitHub requis
 
-1. Modifier et valider le contenu dans le dépôt privé CLC.
-2. Identifier explicitement les fichiers destinés à la communication publique.
-3. Vérifier qu'aucune donnée interne, personnelle ou confidentielle n'est incluse.
-4. Reporter les changements approuvés dans `index.html` de ce dépôt public.
+Le secret CLC_SYNC_TOKEN doit être présent dans les paramètres Actions des trois dépôts.
 
-**Important :** la synchronisation entre le dépôt privé et ce dépôt public est actuellement une étape manuelle. Le workflow automatise la publication après le push dans ce dépôt, mais ne copie pas automatiquement les changements depuis le dépôt privé.
+Le Fine-grained Personal Access Token est limité aux trois dépôts :
+- cosmic-life-continuum-memory ;
+- cosmic-life-continuum-builder ;
+- cosmic-life-continuum-webapp.
 
-### B. Contrôler et publier
+Permission requise : Repository permissions → Contents → Read and write.
 
-1. Vérifier le rendu de `index.html` localement ou dans un aperçu.
-2. Vérifier les liens, images, textes et l'affichage mobile.
-3. Commiter les modifications sur `main` avec un message explicite.
-4. Pousser le commit sur GitHub.
-5. Ouvrir **Actions → Deploy CLC website**.
-6. Attendre la réussite des jobs `build` et `deploy`.
-7. Contrôler le site publié à l'URL officielle, idéalement sur ordinateur et mobile.
+Note de portée : avec un seul Fine-grained PAT, GitHub applique le niveau de permission Contents choisi à tous les dépôts sélectionnés. Les workflows n'utilisent le token que pour lire les deux dépôts privés et mettre à jour/notifier le dépôt public, mais le jeton dispose techniquement de la permission Read and write sur les trois dépôts. Ne jamais publier ni transmettre la valeur du token.
 
-Ne considérer une livraison comme terminée qu'après vérification du déploiement et du rendu public.
+Chemin pour ajouter le secret dans chaque dépôt : Settings → Secrets and variables → Actions → New repository secret.
+- Name : CLC_SYNC_TOKEN
+- Secret : valeur du PAT
 
-## 6. Retour arrière (rollback)
+## 7. Contrôles et retour arrière
 
-En cas de régression :
+- Vérifier les pages, les liens relatifs, l'illustration et l'affichage mobile.
+- Vérifier les exécutions Actions après chaque livraison.
+- Vérifier que progress.json ne contient que des métadonnées publiques autorisées.
+- En cas de régression, créer un commit de revert ou un correctif sur main, puis attendre un nouveau déploiement réussi.
 
-1. Identifier le commit qui a introduit le problème dans l'historique GitHub.
-2. Utiliser **Revert** sur ce commit, ou créer un commit correctif restaurant la version précédente de `index.html`.
-3. Pousser le commit de retour arrière sur `main`.
-4. Vérifier la réussite du nouveau workflow et contrôler le site en ligne.
-
-Le retour arrière doit être réalisé par un nouveau commit ; ne pas réécrire l'historique partagé sans nécessité.
-
-## 7. Contrôles et limites actuels
-
-- Le contrôle automatique est volontairement minimal : présence et non-vacuité de `index.html), puis détection d'une balise HTML.
-- Il ne remplace pas une validation complète HTML, des tests de liens, des tests visuels ou un audit d'accessibilité.
-- Le workflow publie le contenu du dépôt (`path: .`) : seuls des fichiers publics et nécessaires au site doivent donc être ajoutés à sa racine.
-- Le déploiement est déclenché par un push sur `main` ; il n'existe pas encore d'environnement de préproduction.
-- La synchronisation du contenu depuis le dépôt privé n'est pas automatisée.
-
-## 8. Évolutions possibles
-
-Aucun dépôt de configuration séparé n'est nécessaire à ce stade. Le workflow et cette procédure sont versionnés avec le site, ce qui garde la configuration proche de l'application.
-
-À envisager uniquement si le besoin apparaît :
-- automatiser une synchronisation contrôlée depuis le dépôt privé vers le dépôt public, avec validation explicite des contenus publiables ;
-- ajouter un validateur HTML, des contrôles de liens et des tests d'accessibilité ;
-- introduire un environnement de préproduction ;
-- externaliser les paramètres communs si plusieurs applications CLC doivent partager la même configuration.
-
-Toute automatisation entre dépôts devra préserver le principe de publication sélective : aucun contenu privé ne doit être publié automatiquement sans contrôle.
-
-
-## Synchronisation automatique de l'avancement
-
-- Le pourcentage public est calculé exclusivement depuis `cosmic-life-continuum-memory/10_BUILD/PROJECT_PROGRESS.md`.
-- La formule officielle est la somme des points acquis par lot (poids × réalisation / 100). Le workflow vérifie les poids, les calculs par lot et refuse de publier un score incohérent.
-- Le Builder est suivi séparément par sa branche principale, son dernier commit et sa date ; il ne contribue pas au pourcentage CLC.
-- Les dépôts privés Memory et Builder notifient la webapp à chaque push. Le workflow public peut également être lancé manuellement depuis l'onglet Actions.
-- Le workflow public ne publie que `progress.json` et les fichiers du site. Les copies temporaires des dépôts privés sont supprimées avant la création de l'artefact Pages.
-
-### Secret requis
-
-Créer un **fine-grained personal access token** GitHub nommé `CLC_SYNC_TOKEN`, limité aux trois dépôts suivants :
-- `cosmic-life-continuum-memory` : Contents **Read-only** ;
-- `cosmic-life-continuum-builder` : Contents **Read-only** ;
-- `cosmic-life-continuum-webapp` : Contents **Read and write**.
-
-Ajouter le secret `CLC_SYNC_TOKEN` dans **Settings → Secrets and variables → Actions** de chacun des trois dépôts (Memory, Builder et webapp). Le token n'est jamais stocké dans les fichiers du dépôt.
-
-Sans ce secret, les workflows privés ne peuvent pas notifier la webapp et le workflow public ne peut pas lire les dépôts privés. La synchronisation automatique ne sera pleinement active qu'après cette configuration.
+Le contrôle automatique vérifie les fichiers requis et la structure HTML de base ; il ne remplace pas un audit complet d'accessibilité ni une revue visuelle.

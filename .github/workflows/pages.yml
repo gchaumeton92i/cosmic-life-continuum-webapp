@@ -22,8 +22,12 @@ jobs:
         uses: actions/checkout@v4
       - name: Validate static site
         run: |
-          test -s index.html
-          grep -qi '<html' index.html
+          for file in index.html vision.html memoire.html fonctionnement.html ethique.html assets/site.css assets/vision.jpg progress.json; do
+            test -s "$file" || { echo "Missing required public file: $file"; exit 1; }
+          done
+          for file in index.html vision.html memoire.html fonctionnement.html ethique.html; do
+            grep -qi '<html' "$file" || { echo "Missing HTML document: $file"; exit 1; }
+          done
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
