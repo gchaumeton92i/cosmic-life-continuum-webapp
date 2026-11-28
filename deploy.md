@@ -53,6 +53,7 @@ Le secret `CLC_SYNC_TOKEN` est configuré dans les trois dépôts. Ne jamais pub
 
 ## 6. Contrôles et retour arrière
 
+- Le workflow exécute `scripts/validate_site.py` : pages, langue, titre, repères de navigation, liens locaux, images avec textes alternatifs et syntaxe XML des SVG.
 - Vérifier les liens de navigation et les liens internes.
 - Vérifier les images SVG locales et l'affichage mobile.
 - Vérifier les deux indicateurs publics et le contenu de `progress.json`.
