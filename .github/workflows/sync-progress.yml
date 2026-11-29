@@ -1,6 +1,10 @@
 name: Sync CLC progress from private repositories
 
 on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - progress.json
   repository_dispatch:
     types: [clc_progress_sync]
   workflow_dispatch:
@@ -102,7 +106,9 @@ jobs:
           research_percentage = Decimal(topics_covered) * Decimal(100) / Decimal(topics_total)
           def ticket(repo, path):
               value = json.loads(pathlib.Path(repo, path).read_text(encoding="utf-8"))
-              return {"status": value.get("status", "Unknown"), "summary": value.get("summary", "")}
+              raw_status = value.get("status", "Unknown")
+              labels = {"Done": "Terminé", "In Progress": "En cours", "To Do": "À faire", "Paused": "En pause", "Blocked": "Bloqué", "Superseded": "Remplacé"}
+              return {"status": labels.get(raw_status, raw_status), "summary": value.get("summary", "")}
           architecture = ticket("sources/memory", "10_BUILD/tickets/CLC-ARCH-001.json")
           personal = ticket("sources/memory", "10_BUILD/tickets/CLC-PERS-001.json")
           generated = datetime.datetime.now(datetime.timezone.utc).isoformat()
