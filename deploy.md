@@ -61,3 +61,7 @@ Le secret `CLC_SYNC_TOKEN` est configuré dans Memory, Builder et Webapp. Ne jam
 - En cas de régression, créer un commit de revert ou un correctif sur `main`, puis attendre un nouveau déploiement réussi.
 
 Le contrôle automatique vérifie les fichiers requis et la présence de documents HTML. Il ne remplace pas un audit complet d'accessibilité ni une revue visuelle humaine.
+
+
+## Progress sync and Pages deployment
+The private-repository synchronization workflow only calculates and commits the sanitized `progress.json` aggregate. The Pages workflow deploys on every push to `main`, including the `progress.json` commit. The sync workflow ignores `progress.json` pushes, preventing a feedback loop. This separation ensures a single Pages deployment path and avoids duplicate `github-pages` artifacts from two workflows.
