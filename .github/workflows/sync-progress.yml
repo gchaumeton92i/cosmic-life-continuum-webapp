@@ -20,6 +20,8 @@ concurrency:
 
 jobs:
   sync-and-deploy:
+    environment:
+      name: github-pages
     runs-on: ubuntu-latest
     steps:
       - name: Checkout public webapp
