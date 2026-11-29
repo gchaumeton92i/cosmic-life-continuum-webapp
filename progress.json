@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-11-29T03:50:21.091066+00:00",
+  "generated_at": "2026-11-29T03:50:53.765475+00:00",
   "memory": {
     "repository": "cosmic-life-continuum-memory",
     "branch": "main",
@@ -39,7 +39,7 @@
     },
     "personal_continuity": {
       "status": "Terminé",
-      "detail": "Cadre de collecte Human / Sirius / Shared en cours ; données personnelles conservées dans le dépôt privé."
+      "detail": "Framework initial prêt ; collecte guidée volontaire non démarrée."
     }
   },
   "global": {
