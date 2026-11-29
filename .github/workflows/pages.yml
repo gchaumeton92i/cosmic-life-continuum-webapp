@@ -1,8 +1,8 @@
 name: Deploy CLC website
 
 on:
-  push:
-    branches: [main]
+  # Automatic deployment is performed by sync-progress.yml after it has
+  # recalculated and committed the aggregate progress data.
   workflow_dispatch:
 
 permissions:
