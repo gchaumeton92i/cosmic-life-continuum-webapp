@@ -11,6 +11,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: clc-progress-sync
@@ -182,3 +184,18 @@ jobs:
             git push
           fi
 
+
+      - name: Validate static site
+        run: |
+          test -s assets/site.css
+          test -s progress.json
+          python3 scripts/validate_site.py
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy updated CLC website
+        id: deployment
+        uses: actions/deploy-pages@v4
