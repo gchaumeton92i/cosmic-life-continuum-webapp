@@ -153,7 +153,7 @@ jobs:
               },
               "personal_continuity": {
                 "status": personal["status"],
-                "detail": "Cadre de collecte Human / Sirius / Shared en cours ; données personnelles conservées dans le dépôt privé."
+                "detail": "Framework initial prêt ; collecte guidée volontaire non démarrée." if personal["status"] == "Terminé" else "Cadre de collecte Human / Sirius / Shared en cours ; données personnelles conservées dans le dépôt privé."
               }
             },
             "global": {
