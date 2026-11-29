@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-11-29T04:07:28.591787+00:00",
+  "generated_at": "2026-11-29T04:08:07.350324+00:00",
   "memory": {
     "repository": "cosmic-life-continuum-memory",
     "branch": "main",
@@ -28,8 +28,8 @@
   "builder": {
     "repository": "cosmic-life-continuum-builder",
     "branch": "main",
-    "commit": "40e44df2c9362ff24131a600b2b2befff3b592ed",
-    "commit_date": "2026-11-29T05:05:15+01:00",
+    "commit": "90caed494a418f1f222774624066b081bed6dc77",
+    "commit_date": "2026-11-29T05:07:47+01:00",
     "milestone": "BLD-004 livré · CI : 26 tests réussis"
   },
   "workstreams": {
