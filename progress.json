@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "generated_at": "2026-11-29T03:25:58.671294+00:00",
+  "schema_version": 2,
+  "generated_at": "2026-11-29T03:28:18.230379+00:00",
   "memory": {
     "repository": "cosmic-life-continuum-memory",
     "branch": "main",
@@ -10,16 +10,42 @@
     "roadmap": "10_BUILD/PROJECT_PROGRESS.md",
     "lots_count": 9
   },
+  "research": {
+    "repository": "cosmic-life-continuum-memory",
+    "branch": "main",
+    "commit": "1e35f062622d5c24f0e7daf03be1bc5da2a53255",
+    "manifest": "data/continuity/RESEARCH_PROGRESS.json",
+    "updated_at": "2026-11-29",
+    "percentage": 80.0,
+    "topics_total": 100,
+    "topics_covered": 80,
+    "lots_total": 10,
+    "lots_completed": 8,
+    "lots_pending": 2,
+    "basis": "Equal-sized research lots of 10 topics; a lot counts as covered only when its targeted documentary intake, critical appraisal and synthesis are closed at the explicitly recorded scope.",
+    "interpretation": "80% measures coverage of the 100-topic research pilot at the defined documentary-intake scope. It does not mean 80% scientific certainty, validation of all claims, completion of CLC, or proof of consciousness/subjective continuity. Claims in completed lots retain their individual epistemic status."
+  },
   "builder": {
     "repository": "cosmic-life-continuum-builder",
     "branch": "main",
     "commit": "ec207240ac855bf2910597acd255ae446fbdaff3",
-    "commit_date": "2026-11-29T02:50:31+01:00"
+    "commit_date": "2026-11-29T02:50:31+01:00",
+    "milestone": "BLD-004 livré · CI : 26 tests réussis"
+  },
+  "workstreams": {
+    "architecture": {
+      "status": "Terminé",
+      "detail": "Draft conceptuel publiée ; ticket CLC-ARCH-001."
+    },
+    "personal_continuity": {
+      "status": "En cours",
+      "detail": "Cadre de collecte Human / Sirius / Shared en cours ; données personnelles conservées dans le dépôt privé."
+    }
   },
   "global": {
     "status": "not_calculated",
     "percentage": null,
     "roadmap": "10_BUILD/CLC_GLOBAL_ROADMAP.md",
-    "message": "Non calculé : la feuille de route globale CLC, ses pondérations et ses critères doivent être définis et validés. Ce statut ne signifie pas 0 %."
+    "message": "Non calculé : les axes réels sont désormais visibles séparément. Aucun poids global entre recherche, socle technique, architecture, continuité personnelle et Builder n'a été validé. Ce statut ne signifie pas 0 %."
   }
 }
