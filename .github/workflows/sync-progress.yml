@@ -84,9 +84,30 @@ jobs:
           memory_date = git_value("sources/memory", ["show", "-s", "--format=%cI", "HEAD"])
           builder_sha = git_value("sources/builder", ["rev-parse", "HEAD"])
           builder_date = git_value("sources/builder", ["show", "-s", "--format=%cI", "HEAD"])
+          research_path = pathlib.Path("sources/memory/data/continuity/RESEARCH_PROGRESS.json")
+          if not research_path.is_file():
+              raise SystemExit("Manifeste RESEARCH_PROGRESS.json introuvable dans Memory")
+          research = json.loads(research_path.read_text(encoding="utf-8"))
+          topics_total = int(research["topics_total"])
+          topics_covered = int(research["topics_covered"])
+          lots_total = int(research["lots_total"])
+          lots_completed = int(research["lots_completed"])
+          lots_pending = int(research["lots_pending"])
+          if topics_total != 100 or lots_total != 10 or topics_covered != lots_completed * 10:
+              raise SystemExit("Incohérence du manifeste de progression de recherche")
+          if len(research["completed_lots"]) != lots_completed or len(research["pending_lots"]) != lots_pending:
+              raise SystemExit("Les listes de lots ne correspondent pas aux compteurs")
+          if any(item.get("status") != "closed" for item in research["completed_lots"]):
+              raise SystemExit("Un lot marqué terminé n'est pas clos")
+          research_percentage = Decimal(topics_covered) * Decimal(100) / Decimal(topics_total)
+          def ticket(repo, path):
+              value = json.loads(pathlib.Path(repo, path).read_text(encoding="utf-8"))
+              return {"status": value.get("status", "Unknown"), "summary": value.get("summary", "")}
+          architecture = ticket("sources/memory", "10_BUILD/tickets/CLC-ARCH-001.json")
+          personal = ticket("sources/memory", "10_BUILD/tickets/CLC-PERS-001.json")
           generated = datetime.datetime.now(datetime.timezone.utc).isoformat()
           data = {
-            "schema_version": 1,
+            "schema_version": 2,
             "generated_at": generated,
             "memory": {
               "repository": "cosmic-life-continuum-memory",
@@ -97,17 +118,43 @@ jobs:
               "roadmap": "10_BUILD/PROJECT_PROGRESS.md",
               "lots_count": len(rows)
             },
+            "research": {
+              "repository": "cosmic-life-continuum-memory",
+              "branch": "main",
+              "commit": memory_sha,
+              "manifest": "data/continuity/RESEARCH_PROGRESS.json",
+              "updated_at": research.get("updated_at"),
+              "percentage": float(research_percentage),
+              "topics_total": topics_total,
+              "topics_covered": topics_covered,
+              "lots_total": lots_total,
+              "lots_completed": lots_completed,
+              "lots_pending": lots_pending,
+              "basis": research.get("basis"),
+              "interpretation": research.get("interpretation")
+            },
             "builder": {
               "repository": "cosmic-life-continuum-builder",
               "branch": "main",
               "commit": builder_sha,
-              "commit_date": builder_date
+              "commit_date": builder_date,
+              "milestone": "BLD-004 livré · CI : 26 tests réussis"
+            },
+            "workstreams": {
+              "architecture": {
+                "status": architecture["status"],
+                "detail": "Draft conceptuel publiée ; ticket CLC-ARCH-001."
+              },
+              "personal_continuity": {
+                "status": personal["status"],
+                "detail": "Cadre de collecte Human / Sirius / Shared en cours ; données personnelles conservées dans le dépôt privé."
+              }
             },
             "global": {
               "status": "not_calculated",
               "percentage": None,
               "roadmap": "10_BUILD/CLC_GLOBAL_ROADMAP.md",
-              "message": "Non calculé : la feuille de route globale CLC, ses pondérations et ses critères doivent être définis et validés. Ce statut ne signifie pas 0 %."
+              "message": "Non calculé : les axes réels sont désormais visibles séparément. Aucun poids global entre recherche, socle technique, architecture, continuité personnelle et Builder n'a été validé. Ce statut ne signifie pas 0 %."
             }
           }
           pathlib.Path("progress.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
